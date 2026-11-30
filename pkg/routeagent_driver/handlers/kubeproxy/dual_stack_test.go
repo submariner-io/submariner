@@ -23,6 +23,7 @@ import (
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	corev1 "k8s.io/api/core/v1"
 	k8snet "k8s.io/utils/net"
 )
 
@@ -75,6 +76,26 @@ func testDualStack() {
 
 			It("should only add an FDB entry on the VxLAN interface for the target IP family address", func() {
 				t.netLink.AwaitNeighbors(t.getVxLanInterfaceIndex(), nodeAddresses[t.ipFamily])
+			})
+		})
+
+		When("a Node with both IPv4 and IPv6 addresses is created and then deleted on a gateway node", func() {
+			It("should remove the FDB entry for the target IP family address", func(ctx context.Context) {
+				t.CreateLocalHostEndpoint(ctx)
+
+				node := newNode(nodeAddresses[k8snet.IPv4])
+				node.Status.Addresses = append(node.Status.Addresses, corev1.NodeAddress{
+					Type:    corev1.NodeInternalIP,
+					Address: nodeAddresses[k8snet.IPv6],
+				})
+
+				t.CreateNode(ctx, node)
+
+				vxLanInterfaceIndex := t.getVxLanInterfaceIndex()
+				t.netLink.AwaitNeighbors(vxLanInterfaceIndex, nodeAddresses[t.ipFamily])
+
+				t.DeleteNode(ctx, node.Name)
+				t.netLink.AwaitNoNeighbors(vxLanInterfaceIndex, nodeAddresses[t.ipFamily])
 			})
 		})
 	}
