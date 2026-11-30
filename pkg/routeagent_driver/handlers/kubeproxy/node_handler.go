@@ -44,7 +44,7 @@ func (kp *SyncHandler) NodeRemoved(node *k8sV1.Node) error {
 	logger.V(log.DEBUG).Infof("A Node with name %q has been removed", node.Name)
 
 	for i, addr := range node.Status.Addresses {
-		if addr.Type == k8sV1.NodeInternalIP {
+		if addr.Type == k8sV1.NodeInternalIP && k8snet.IPFamilyOfString(node.Status.Addresses[i].Address) == kp.ipFamily {
 			kp.populateRemoteVtepIps(node.Status.Addresses[i].Address, Delete)
 			break
 		}
