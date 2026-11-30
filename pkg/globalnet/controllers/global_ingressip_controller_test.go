@@ -187,6 +187,20 @@ func testGlobalIngressIPCreatedClusterIPSvc(t *globalIngressIPControllerTestDriv
 		})
 	})
 
+	Context("and retrieval of the service initially fails", func() {
+		BeforeEach(func() {
+			fake.FailOnAction(&t.dynClient.Fake, "services", "get", nil, true)
+		})
+
+		It("should eventually create the internal submariner service with an allocated global IP", func(ctx context.Context) {
+			t.awaitIngressIPStatusAllocated(ctx, globalIngressIPName)
+			allocatedIP := t.getGlobalIngressIPStatus(ctx, globalIngressIPName).AllocatedIP
+
+			intSvc := t.awaitService(ctx, controllers.GetInternalSvcName(serviceName))
+			Expect(intSvc.Spec.ExternalIPs).To(Equal([]string{allocatedIP}))
+		})
+	})
+
 	Context("and then removed", func() {
 		var allocatedIP string
 

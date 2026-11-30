@@ -226,9 +226,11 @@ func (c *globalIngressIPController) onCreate(ctx context.Context, ingressIP *sub
 			key := fmt.Sprintf("%s/%s", ingressIP.Namespace, serviceRef.Name)
 			if err != nil {
 				logger.Errorf(err, "Error retrieving exported Service %q - re-queueing", key)
-			} else {
-				logger.Warningf("Exported Service %q does not exist yet - re-queueing", key)
+
+				return true
 			}
+
+			logger.Warningf("Exported Service %q does not exist yet - re-queueing", key)
 
 			return false
 		}
@@ -246,7 +248,7 @@ func (c *globalIngressIPController) onCreate(ctx context.Context, ingressIP *sub
 				Message: err.Error(),
 			})
 
-			return false
+			return true
 		}
 	} else {
 		var annotationKey string
@@ -345,15 +347,15 @@ func (c *globalIngressIPController) onUpdate(ctx context.Context, ingressIP *sub
 	}
 
 	service, exists, err := getService(ctx, ingressIP.Spec.ServiceRef.Name, ingressIP.Namespace, c.services, c.scheme)
-	if !exists {
-		return false
-	}
-
 	if err != nil {
 		logger.Errorf(err, "Error retrieving exported Service \"%s/%s\" - re-queueing", ingressIP.Namespace,
 			ingressIP.Spec.ServiceRef.Name)
 
 		return true
+	}
+
+	if !exists {
+		return false
 	}
 
 	err = c.createOrUpdateInternalService(ctx, service, ingressIP.Status.AllocatedIP)
