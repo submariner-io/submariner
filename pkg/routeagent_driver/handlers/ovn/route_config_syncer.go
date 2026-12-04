@@ -63,8 +63,8 @@ func (ovn *Handler) monitorRoutingTable(stop chan struct{}) error {
 		addrs, err := ovn.netLink.AddrList(iface, ovn.ipFamily)
 		if err != nil {
 			logger.Warningf("Failed to get the IPv%s address list for interface %q: %v", ovn.ipFamily, OVNK8sMgmntIntfName, err)
-		} else if len(addrs) > 0 {
-			prevIP = addrs[0].IP
+		} else if ip := selectMgmtIP(addrs); ip != nil {
+			prevIP = ip
 		}
 	}
 
@@ -85,11 +85,7 @@ func (ovn *Handler) monitorRoutingTable(stop chan struct{}) error {
 			return
 		}
 
-		if len(addrs) == 0 {
-			return
-		}
-
-		newIP := addrs[0].IP
+		newIP := selectMgmtIP(addrs)
 		// If the new IP address is not nil and different from the previous IP address,
 		// which mean an IP address is assigned to the interface. When ovnkube-node pod restarts
 		// the IP address is first cleared and then assigned again.
