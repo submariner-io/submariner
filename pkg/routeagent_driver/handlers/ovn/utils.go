@@ -25,6 +25,7 @@ import (
 
 	"github.com/pkg/errors"
 	subMNetLink "github.com/submariner-io/submariner/pkg/netlink"
+	"github.com/vishvananda/netlink"
 	k8snet "k8s.io/utils/net"
 )
 
@@ -41,13 +42,25 @@ func getNextHopOnK8sMgmtIntf(family k8snet.IPFamily) (string, error) {
 		return "", errors.Wrapf(err, "failed to retrieve %v addresses for link %q", family, OVNK8sMgmntIntfName)
 	}
 
-	for _, addr := range addrs {
-		if addr.IPNet != nil {
-			return addr.IPNet.IP.String(), nil
-		}
+	if ip := selectMgmtIP(addrs); ip != nil {
+		return ip.String(), nil
 	}
 
 	return "", errors.Errorf("no %v address found on interface %q", family, OVNK8sMgmntIntfName)
+}
+
+// selectMgmtIP returns the first usable address in the list, skipping link-local addresses such as fe80::/10 and
+// 169.254.0.0/16 which are not the management IP. It returns nil if there isn't one.
+func selectMgmtIP(addrs []netlink.Addr) net.IP {
+	for i := range addrs {
+		if addrs[i].IPNet == nil || addrs[i].IP.IsLinkLocalUnicast() {
+			continue
+		}
+
+		return addrs[i].IP
+	}
+
+	return nil
 }
 
 func jsonToIP(jsonData string, family k8snet.IPFamily) (string, error) {
