@@ -64,13 +64,24 @@ func (c *controller) EndpointCreatedOrUpdated(spec *submarinerv1.EndpointSpec) {
 	defer c.Unlock()
 
 	for _, family := range c.SupportedIPFamilies {
+		familyCableName := spec.GetFamilyCableName(family)
+
 		healthCheckIP := spec.GetHealthCheckIP(family)
 		if healthCheckIP == "" {
 			logger.Infof("IPv%v HealthCheckIP for Endpoint %q is empty - will not monitor endpoint health", family, spec.CableName)
+			c.stopPinger(familyCableName)
+
 			continue
 		}
 
-		c.startPinger(spec.GetFamilyCableName(family), healthCheckIP)
+		c.startPinger(familyCableName, healthCheckIP)
+	}
+}
+
+func (c *controller) stopPinger(familyCableName string) {
+	if pingerObject, found := c.pingers[familyCableName]; found {
+		pingerObject.Stop()
+		delete(c.pingers, familyCableName)
 	}
 }
 
@@ -111,11 +122,7 @@ func (c *controller) EndpointRemoved(spec *submarinerv1.EndpointSpec) {
 	defer c.Unlock()
 
 	for _, family := range c.SupportedIPFamilies {
-		familyCableName := spec.GetFamilyCableName(family)
-		if pingerObject, found := c.pingers[familyCableName]; found {
-			pingerObject.Stop()
-			delete(c.pingers, familyCableName)
-		}
+		c.stopPinger(spec.GetFamilyCableName(family))
 	}
 }
 
