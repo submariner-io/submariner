@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - devel
+      - release-0.26
       - release-*
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
 
       - name: Build and release new images
-        uses: submariner-io/shipyard/gh-actions/release-images@26b7dc1ba8f9f1a5c837461928bd8dee11ae4a08  # devel
+        uses: submariner-io/shipyard/gh-actions/release-images@26b7dc1ba8f9f1a5c837461928bd8dee11ae4a08  # release-0.26
         with:
           username: ${{ secrets.QUAY_USERNAME }}
           password: ${{ secrets.QUAY_PASSWORD }}
