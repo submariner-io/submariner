@@ -200,10 +200,10 @@ github.com/stretchr/objx v0.5.3/go.mod h1:rDQraq+vQZU7Fde9LOZLr8Tax6zZvy4kuNKF+Q
 github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UVUgZn+9EI=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-github.com/submariner-io/admiral v0.26.0-rc0 h1:rgwZAspSvIPeLkoHLp8hT2rK5j4WPunnaEvT7aF6zU4=
-github.com/submariner-io/admiral v0.26.0-rc0/go.mod h1:YWCOfibtKyhiltbfdAB9FRdt0z9dlBtldvH6R2/ejCs=
-github.com/submariner-io/shipyard v0.26.0-rc0 h1:shG0lEv2nFNUCdkKgqJrYnHfJ0MSuN9ChwCII18fvp4=
-github.com/submariner-io/shipyard v0.26.0-rc0/go.mod h1:riOgtlXHSSXrs6aJoKvyAGG2wDLUntXVm/nDe+d7bF4=
+github.com/submariner-io/admiral v0.26.0-rc1 h1:7oFMxCvxuaOluh4N5FJdtgxqftVayScB8nSmbKQP5Co=
+github.com/submariner-io/admiral v0.26.0-rc1/go.mod h1:lyllmAap/clo43K7DQPWPDBdyqP+2zK8CV0f62ZRFV8=
+github.com/submariner-io/shipyard v0.26.0-rc1 h1:oHPi0fQ9M0qDf5td4rszE3WED+CV2hj5l0XiOw2a42g=
+github.com/submariner-io/shipyard v0.26.0-rc1/go.mod h1:riOgtlXHSSXrs6aJoKvyAGG2wDLUntXVm/nDe+d7bF4=
 github.com/tidwall/gjson v1.18.0 h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
 github.com/tidwall/gjson v1.18.0/go.mod h1:/wbyibRr2FHMks5tjHJ5F8dMZh3AcwJEMf5vlfC0lxk=
 github.com/tidwall/match v1.1.1 h1:+Ho715JplO36QYgwN9PGYNhgZvoUSc9X2c80KVTi+GA=
