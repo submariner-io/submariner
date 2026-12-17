@@ -234,16 +234,17 @@ func (gs *GatewaySyncer) generateGatewayObject() *v1.Gateway {
 		}
 	}
 
-	if connections == nil {
-		connections = []v1.Connection{}
-	}
+	// Work on a copy so the health check results don't leak into the driver's own connections.
+	connections = copyConnections(connections)
 
 	if gs.healthCheck != nil {
 		for index := range connections {
 			connection := &connections[index]
 
 			latencyInfo := gs.healthCheck.GetLatencyInfo(&connection.Endpoint, connection.GetFamily())
-			if latencyInfo != nil {
+			if latencyInfo == nil {
+				connection.Endpoint.RemoveHealthCheckIP(connection.GetFamily())
+			} else {
 				connection.LatencyRTT = latencyInfo.Spec
 				connection.Endpoint.SetHealthCheckIP(latencyInfo.IP)
 
@@ -275,6 +276,15 @@ func (gs *GatewaySyncer) generateGatewayObject() *v1.Gateway {
 	logger.V(log.TRACE).Infof("Generated Gateway object: %+v", gateway)
 
 	return &gateway
+}
+
+func copyConnections(connections []v1.Connection) []v1.Connection {
+	copied := make([]v1.Connection, len(connections))
+	for i := range connections {
+		connections[i].DeepCopyInto(&copied[i])
+	}
+
+	return copied
 }
 
 // CleanupGatewayEntry removes this Gateway entry from the k8s API, it does not

@@ -471,6 +471,80 @@ func testGatewayLatencyInfo() {
 			t.awaitGatewayUpdated(t.expectedGateway)
 		})
 	})
+
+	When("the pinger is removed after reporting an error", func() {
+		It("should not keep the old health check results in the Gateway Status", func(ctx context.Context) {
+			t.awaitGatewayUpdated(t.expectedGateway)
+
+			endpointSpec := &submarinerv1.EndpointSpec{
+				ClusterID:  "north",
+				CableName:  "submariner-cable-north-192-68-1-20",
+				PrivateIPs: []string{"192-68-1-20"},
+			}
+
+			endpointSpec.SetHealthCheckIP(t.pinger.GetIP())
+
+			endpointName, err := endpointSpec.GenerateName()
+			Expect(err).To(Succeed())
+
+			test.CreateResource(ctx, t.endpoints, &submarinerv1.Endpoint{
+				ObjectMeta: metav1.ObjectMeta{
+					Name: endpointName,
+				},
+				Spec: *endpointSpec,
+			})
+
+			// The driver keeps the Endpoint spec, including the health check IP, it installed the cable with.
+			t.engine.Lock()
+
+			t.engine.Connections = []submarinerv1.Connection{
+				{
+					Status:   submarinerv1.Connected,
+					Endpoint: *endpointSpec.DeepCopy(),
+					UsingIP:  t.pinger.GetIP(),
+				},
+			}
+
+			t.expectedGateway.Status.Connections = []submarinerv1.Connection{
+				{
+					Status:        submarinerv1.ConnectionError,
+					StatusMessage: "Ping failed",
+					Endpoint:      *endpointSpec.DeepCopy(),
+					UsingIP:       t.pinger.GetIP(),
+					LatencyRTT: &submarinerv1.LatencyRTTSpec{
+						Last:    "93ms",
+						Min:     "90ms",
+						Average: "95ms",
+						Max:     "100ms",
+						StdDev:  "94ms",
+					},
+				},
+			}
+
+			t.pinger.SetLatencyInfo(&pinger.LatencyInfo{
+				IP:               t.pinger.GetIP(),
+				ConnectionStatus: pinger.ConnectionError,
+				ConnectionError:  t.expectedGateway.Status.Connections[0].StatusMessage,
+				Spec:             t.expectedGateway.Status.Connections[0].LatencyRTT,
+			})
+
+			t.engine.Unlock()
+
+			t.awaitGatewayUpdated(t.expectedGateway)
+
+			Expect(t.engine.Connections[0].Status).To(Equal(submarinerv1.Connected))
+			Expect(t.engine.Connections[0].LatencyRTT).To(BeNil())
+
+			Expect(t.endpoints.Delete(ctx, endpointName, metav1.DeleteOptions{})).To(Succeed())
+
+			t.expectedGateway.Status.Connections[0].Status = submarinerv1.Connected
+			t.expectedGateway.Status.Connections[0].StatusMessage = ""
+			t.expectedGateway.Status.Connections[0].LatencyRTT = nil
+			t.expectedGateway.Status.Connections[0].Endpoint.RemoveHealthCheckIP(k8snet.IPv4)
+
+			t.awaitGatewayUpdated(t.expectedGateway)
+		})
+	})
 }
 
 type testDriver struct {
