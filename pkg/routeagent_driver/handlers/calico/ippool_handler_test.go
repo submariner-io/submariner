@@ -41,25 +41,25 @@ var _ = Describe("IPPool Handler", func() {
 		It("should create and delete IPPools", func(ctx context.Context) {
 			subnets1 := []string{"192.0.2.0/24", "192.0.3.0/24"}
 			remoteEP1 := t.CreateEndpoint(ctx, testing.NewEndpoint("remote-cluster1", "host", subnets1...))
-			t.ensureNoIPPools(subnets1...)
+			t.ensureNoIPPools(ctx, subnets1...)
 
 			localEP := t.CreateLocalHostEndpoint(ctx)
-			t.awaitIPPools(subnets1...)
+			t.awaitIPPools(ctx, subnets1...)
 
 			// Ensure it handles existing IPPools.
 			Expect(t.handler.RemoteEndpointCreated(remoteEP1)).To(Succeed())
 
 			t.DeleteEndpoint(ctx, remoteEP1.Name)
-			t.awaitNoIPPools(subnets1...)
+			t.awaitNoIPPools(ctx, subnets1...)
 
 			subnets2 := []string{"192.0.4.0/24"}
 			remoteEP2 := t.CreateEndpoint(ctx, testing.NewEndpoint("remote-cluster1", "host", subnets2...))
-			t.awaitIPPools(subnets2...)
+			t.awaitIPPools(ctx, subnets2...)
 
 			t.DeleteEndpoint(ctx, localEP.Name)
 
 			t.DeleteEndpoint(ctx, remoteEP2.Name)
-			t.ensureIPPools(subnets2...)
+			t.ensureIPPools(ctx, subnets2...)
 		})
 	})
 
