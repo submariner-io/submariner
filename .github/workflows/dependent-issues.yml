@@ -2,7 +2,7 @@
 name: PR Dependencies
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
@@ -10,7 +10,8 @@ on:
       - synchronize
 
 permissions:
-  pull-requests: write
+  contents: read
+  pull-requests: read
 
 jobs:
   check:
