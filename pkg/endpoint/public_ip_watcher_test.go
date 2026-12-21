@@ -58,7 +58,7 @@ var _ = Describe("PublicIPWatcher", func() {
 			}, 5).Should(Equal([]string{initialIP}))
 
 			// Update the load-balancer ingress ip
-			t.updateLoadbalancerService(testServiceName, testNamespace, updatedIP)
+			t.updateLoadbalancerService(ctx, testServiceName, testNamespace, updatedIP)
 
 			Eventually(ctx, func(ctx context.Context) []string {
 				return t.getLocalEndpoint(ctx).Spec.PublicIPs
@@ -133,7 +133,7 @@ func newEndpointSpec(clusterID, cableName string) submarinerv1.EndpointSpec {
 	}
 }
 
-func (t *publicIPWatcherTestDriver) updateLoadbalancerService(lbservice, ns, ip string) {
+func (t *publicIPWatcherTestDriver) updateLoadbalancerService(ctx context.Context, lbservice, ns, ip string) {
 	ingress := []v1.LoadBalancerIngress{{Hostname: "", IP: ip}}
 	svc := &v1.Service{
 		ObjectMeta: metav1.ObjectMeta{
@@ -147,7 +147,7 @@ func (t *publicIPWatcherTestDriver) updateLoadbalancerService(lbservice, ns, ip 
 		},
 	}
 
-	_, err := t.k8sClient.CoreV1().Services(ns).Update(context.TODO(), svc, metav1.UpdateOptions{})
+	_, err := t.k8sClient.CoreV1().Services(ns).Update(ctx, svc, metav1.UpdateOptions{})
 	Expect(err).To(Succeed())
 }
 

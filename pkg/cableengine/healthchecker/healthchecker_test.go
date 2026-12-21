@@ -251,7 +251,7 @@ var _ = Describe("Controller", func() {
 
 			By("Deleting Endpoint")
 
-			Expect(endpoints.Delete(context.TODO(), endpoint.Name, metav1.DeleteOptions{})).To(Succeed())
+			Expect(endpoints.Delete(ctx, endpoint.Name, metav1.DeleteOptions{})).To(Succeed())
 
 			pingerMap[healthCheckIP1].AwaitStop()
 			Eventually(func() *pinger.LatencyInfo {

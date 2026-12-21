@@ -21,6 +21,7 @@ package calico_test
 import (
 	"context"
 	"testing"
+	"time"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
@@ -97,8 +98,8 @@ func (t *testDriver) Start(ctx context.Context, handler event.Handler) {
 	t.ControllerSupport.Start(ctx, handler)
 }
 
-func (t *testDriver) getIPPoolCIDRs() []string {
-	list, err := t.calicoClient.ProjectcalicoV3().IPPools().List(context.Background(), metav1.ListOptions{
+func (t *testDriver) getIPPoolCIDRs(ctx context.Context) []string {
+	list, err := t.calicoClient.ProjectcalicoV3().IPPools().List(ctx, metav1.ListOptions{
 		LabelSelector: calico.SubmarinerIPPool + "=true",
 	})
 	Expect(err).To(Succeed())
@@ -111,28 +112,37 @@ func (t *testDriver) getIPPoolCIDRs() []string {
 	return cidrs
 }
 
-func (t *testDriver) ensureNoIPPools(subnets ...string) {
-	Consistently(func() []string {
-		return t.getIPPoolCIDRs()
+func (t *testDriver) ensureNoIPPools(ctx context.Context, subnets ...string) {
+	Consistently(ctx, func(ctx context.Context) []string {
+		return t.getIPPoolCIDRs(ctx)
 	}).ShouldNot(ContainElements(toAny(subnets)...))
 }
 
-func (t *testDriver) ensureIPPools(subnets ...string) {
-	Consistently(func() []string {
-		return t.getIPPoolCIDRs()
+func (t *testDriver) ensureIPPools(ctx context.Context, subnets ...string) {
+	Consistently(ctx, func(ctx context.Context) []string {
+		return t.getIPPoolCIDRs(ctx)
 	}).Should(ContainElements(toAny(subnets)...))
 }
 
-func (t *testDriver) awaitIPPools(subnets ...string) {
-	Eventually(func() []string {
-		return t.getIPPoolCIDRs()
-	}).Should(ContainElements(toAny(subnets)...))
+// awaitIPPoolTimeout is Gomega's own default, restated because it has to be
+// explicit here: Eventually drops its default timeout when handed a context and
+// no explicit one, and this suite does not call
+// EnforceDefaultTimeoutsWhenUsingContexts. Left implicit, these waits would poll
+// until the spec context is cancelled -- and the lifecycle spec sets no
+// SpecTimeout, so that means hanging until the test binary gives up rather than
+// failing here.
+const awaitIPPoolTimeout = time.Second
+
+func (t *testDriver) awaitIPPools(ctx context.Context, subnets ...string) {
+	Eventually(ctx, func(ctx context.Context) []string {
+		return t.getIPPoolCIDRs(ctx)
+	}, awaitIPPoolTimeout).Should(ContainElements(toAny(subnets)...))
 }
 
-func (t *testDriver) awaitNoIPPools(subnets ...string) {
-	Eventually(func() []string {
-		return t.getIPPoolCIDRs()
-	}).ShouldNot(ContainElements(toAny(subnets)...))
+func (t *testDriver) awaitNoIPPools(ctx context.Context, subnets ...string) {
+	Eventually(ctx, func(ctx context.Context) []string {
+		return t.getIPPoolCIDRs(ctx)
+	}, awaitIPPoolTimeout).ShouldNot(ContainElements(toAny(subnets)...))
 }
 
 func (t *testDriver) getDefaultInstallation(ctx context.Context) *tigerav1.Installation {

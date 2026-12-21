@@ -384,7 +384,7 @@ var _ = Describe("Local", func() {
 
 		spec.PublicIPs = []string{"11.22.33.44"}
 
-		Expect(local.Update(context.Background(), func(existing *submarinerv1.EndpointSpec) {
+		Expect(local.Update(ctx, func(existing *submarinerv1.EndpointSpec) {
 			existing.PublicIPs = spec.PublicIPs
 		})).To(Succeed())
 
