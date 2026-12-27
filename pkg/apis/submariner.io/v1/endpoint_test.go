@@ -42,6 +42,7 @@ var _ = Describe("EndpointSpec", func() {
 	Context("GetBackendPort", testGetBackendPort)
 	Context("GetHealthCheckIP", testGetHealthCheckIP)
 	Context("SetHealthCheckIP", testSetHealthCheckIP)
+	Context("RemoveHealthCheckIP", testRemoveHealthCheckIP)
 	Context("GetPublicIP", testGetPublicIP)
 	Context("SetPublicIP", testSetPublicIP)
 	Context("GetPrivateIP", testGetPrivateIP)
@@ -517,6 +518,26 @@ func testSetHealthCheckIP() {
 		s.SetHealthCheckIP(ip)
 	}, func(s *v1.EndpointSpec) ([]string, string) {
 		return s.HealthCheckIPs, s.HealthCheckIP
+	})
+}
+
+func testRemoveHealthCheckIP() {
+	var spec *v1.EndpointSpec
+
+	BeforeEach(func() {
+		spec = &v1.EndpointSpec{}
+		spec.SetHealthCheckIP(ipV4Addr)
+		spec.SetHealthCheckIP(ipV6Addr)
+	})
+
+	It("should remove only the IP of the given family", func() {
+		spec.RemoveHealthCheckIP(k8snet.IPv4)
+		Expect(spec.GetHealthCheckIP(k8snet.IPv4)).To(BeEmpty())
+		Expect(spec.GetHealthCheckIP(k8snet.IPv6)).To(Equal(ipV6Addr))
+
+		spec.RemoveHealthCheckIP(k8snet.IPv6)
+		Expect(spec.GetHealthCheckIP(k8snet.IPv6)).To(BeEmpty())
+		Expect(spec.HealthCheckIPs).To(BeEmpty())
 	})
 }
 

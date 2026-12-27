@@ -159,6 +159,22 @@ func (ep *EndpointSpec) SetHealthCheckIP(ip string) {
 	ep.HealthCheckIPs, ep.HealthCheckIP = setIP(ep.HealthCheckIPs, ep.HealthCheckIP, ip)
 }
 
+func (ep *EndpointSpec) RemoveHealthCheckIP(family k8snet.IPFamily) {
+	var ips []string
+
+	for _, ip := range ep.HealthCheckIPs {
+		if k8snet.IPFamilyOfString(ip) != family {
+			ips = append(ips, ip)
+		}
+	}
+
+	ep.HealthCheckIPs = ips
+
+	if family == k8snet.IPv4 {
+		ep.HealthCheckIP = ""
+	}
+}
+
 func (ep *EndpointSpec) GetPublicIP(family k8snet.IPFamily) string {
 	return getIPFrom(family, ep.PublicIPs, ep.PublicIP)
 }

@@ -154,6 +154,16 @@ var _ = Describe("Controller", func() {
 			})
 		})
 
+		When("the HealthCheckIP was removed", func() {
+			It("should stop the Pinger", func() {
+				endpoint.HealthCheckIPs = nil
+
+				controller.EndpointCreatedOrUpdated(endpoint)
+				pingerMap[healthCheckIP1].AwaitStop()
+				Expect(controller.Get(endpoint, k8snet.IPv4)).To(BeNil())
+			})
+		})
+
 		When("the HealthCheckIP did not changed", func() {
 			It("should not start a new Pinger", func() {
 				controller.EndpointCreatedOrUpdated(endpoint)
