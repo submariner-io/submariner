@@ -1,0 +1,412 @@
+---
+lockfileVersion: 1
+lockfileVendor: redhat
+arches:
+- arch: aarch64
+  packages:
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/fast-datapath/os/Packages/l/libreswan-5.3.3-4.el9fdp.aarch64.rpm
+    repoid: fast-datapath-for-rhel-9-aarch64-rpms
+    size: 1739636
+    checksum: sha256:c793213dc0f239a5b4931b3d80ed0bfa5755acf910bb48c1c0b774e0c3674df8
+    name: libreswan
+    evr: 5.3.3-4.el9fdp
+    sourcerpm: libreswan-5.3.3-4.el9fdp.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/l/ldns-1.7.1-12.el9_8.1.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 163234
+    checksum: sha256:56fe58cfb2c92534f244eaa81f00709bec132e3f10f4ac727a84e2275bdd96e8
+    name: ldns
+    evr: 1.7.1-12.el9_8.1
+    sourcerpm: ldns-1.7.1-12.el9_8.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nspr-4.39.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 139210
+    checksum: sha256:3a614e006a76cee27c61377312cc2f6e8943630d5b723b2cd146008dfb7aba78
+    name: nspr
+    evr: 4.39.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nss-3.124.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 728920
+    checksum: sha256:ec005cb908ae92298d9f7def402fc03d255bf4c9a2936b39a69a307d989f9301
+    name: nss
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nss-softokn-3.124.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 422737
+    checksum: sha256:9816f3da8d0d84a3be86dbe5c59d56faa1b615b2cb7b3c91c9661da6ddaafa56
+    name: nss-softokn
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nss-softokn-freebl-3.124.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 403815
+    checksum: sha256:740fd95fa424f89f4af52e639f22898db6c910f7fbf3194c8daf6b05cdc13d83
+    name: nss-softokn-freebl
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nss-sysinit-3.124.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 24234
+    checksum: sha256:dfa78541ef049b0b30ac0964153e49fac0cafe7f8ad146d2dfbdca996c3ab920
+    name: nss-sysinit
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nss-tools-3.124.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 459127
+    checksum: sha256:257285848a40ee12de76fa58c079451f24b2ebfd9876a6a79e922bb2152aedf2
+    name: nss-tools
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/n/nss-util-3.124.0-7.el9_8.aarch64.rpm
+    repoid: rhel-9-for-aarch64-appstream-rpms
+    size: 95033
+    checksum: sha256:4dbd581e084bef86bef3dda0e664e0422539deced2d01bd53937288a9114578c
+    name: nss-util
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/k/kmod-28-11.el9.aarch64.rpm
+    repoid: rhel-9-for-aarch64-baseos-rpms
+    size: 125869
+    checksum: sha256:ed0cf7e6f05e0646f968e862c6b6764c5eac8378f918a33e1b78bcde7a994aa3
+    name: kmod
+    evr: 28-11.el9
+    sourcerpm: kmod-28-11.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/l/logrotate-3.18.0-12.el9.aarch64.rpm
+    repoid: rhel-9-for-aarch64-baseos-rpms
+    size: 74117
+    checksum: sha256:9b8142fb8bd0a89c48655a385a58357e3d78ffa9a119db4eb24cec67b6e8ded8
+    name: logrotate
+    evr: 3.18.0-12.el9
+    sourcerpm: logrotate-3.18.0-12.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/p/procps-ng-3.3.17-15.el9.aarch64.rpm
+    repoid: rhel-9-for-aarch64-baseos-rpms
+    size: 361037
+    checksum: sha256:b20a3923176f72910d13e68ca304982a8871790f4768571048ad65f9c5569966
+    name: procps-ng
+    evr: 3.3.17-15.el9
+    sourcerpm: procps-ng-3.3.17-15.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/p/protobuf-c-1.3.3-13.el9.aarch64.rpm
+    repoid: rhel-9-for-aarch64-baseos-rpms
+    size: 38582
+    checksum: sha256:d68a518f80e00df5e63ba24d4be5058998d857e24b1af316f37001dfc91d3149
+    name: protobuf-c
+    evr: 1.3.3-13.el9
+    sourcerpm: protobuf-c-1.3.3-13.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/u/unbound-libs-1.26.3-1.el9_9.aarch64.rpm
+    repoid: rhel-9-for-aarch64-baseos-rpms
+    size: 596461
+    checksum: sha256:55a77206b77cdcc6d1bc75fce8fba2f3d520d63c960efabd179f40effb5e885a
+    name: unbound-libs
+    evr: 1.26.3-1.el9_9
+    sourcerpm: unbound-1.26.3-1.el9_9.src.rpm
+  source: []
+  module_metadata: []
+- arch: ppc64le
+  packages:
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/fast-datapath/os/Packages/l/libreswan-5.3.3-4.el9fdp.ppc64le.rpm
+    repoid: fast-datapath-for-rhel-9-ppc64le-rpms
+    size: 1761475
+    checksum: sha256:7b39c2c2c80ed44def46fbf3df56701a36fa8efc23bb2275c717b47b6c2795b0
+    name: libreswan
+    evr: 5.3.3-4.el9fdp
+    sourcerpm: libreswan-5.3.3-4.el9fdp.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/l/ldns-1.7.1-12.el9_8.1.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 189292
+    checksum: sha256:31c84d6cc44c7ec1b01acdc347c1ec89c9e0cf7b803b84fceaf38a934fe58396
+    name: ldns
+    evr: 1.7.1-12.el9_8.1
+    sourcerpm: ldns-1.7.1-12.el9_8.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nspr-4.39.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 156158
+    checksum: sha256:611319a5725e9c51193a4ac1885fbbdac7a5de193e50b97068e1bdea32aaab25
+    name: nspr
+    evr: 4.39.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nss-3.124.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 827612
+    checksum: sha256:c492a5fed9c93a53ecb3bcbcec935d153aa51b42c71821b098c75c47476215cc
+    name: nss
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nss-softokn-3.124.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 462265
+    checksum: sha256:fa1c4f2b2ed3e91ad51aebcb2498dfe8eef30a8ea587f679060cc664ea39733c
+    name: nss-softokn
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nss-softokn-freebl-3.124.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 440743
+    checksum: sha256:66b8c78afb34a4ceec2bf7a1ad1ae36ef016c0f39c820c4b45a2975eb2ab78d1
+    name: nss-softokn-freebl
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nss-sysinit-3.124.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 24479
+    checksum: sha256:40092eadb6c3e8d7b0ea4355d712b4757c0c986b90d68f9a7928747a45e0523c
+    name: nss-sysinit
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nss-tools-3.124.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 492273
+    checksum: sha256:f36c1ea13e7011846f66c832221cfd6fb0e9ed6610036d3774985435746d9428
+    name: nss-tools
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/n/nss-util-3.124.0-7.el9_8.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-appstream-rpms
+    size: 107656
+    checksum: sha256:cef77035d5ad1ad65759971db57d05c38835b64bfd034b04649119baeaca384f
+    name: nss-util
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/k/kmod-28-11.el9.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-baseos-rpms
+    size: 139808
+    checksum: sha256:749ef86abd3c52f13b71962421186d0cf5cff1d15fb8aabd72bbc27109d9e544
+    name: kmod
+    evr: 28-11.el9
+    sourcerpm: kmod-28-11.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/l/logrotate-3.18.0-12.el9.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-baseos-rpms
+    size: 78762
+    checksum: sha256:dcea25e569717a6ea3137a71e55f88fcc8e1deaba7b075553674976b3fc227e1
+    name: logrotate
+    evr: 3.18.0-12.el9
+    sourcerpm: logrotate-3.18.0-12.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/p/procps-ng-3.3.17-15.el9.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-baseos-rpms
+    size: 376845
+    checksum: sha256:f90b37c40a0bc2c72bb953d2792002895d90b2fbd305a66631a252bc303d95c3
+    name: procps-ng
+    evr: 3.3.17-15.el9
+    sourcerpm: procps-ng-3.3.17-15.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/p/protobuf-c-1.3.3-13.el9.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-baseos-rpms
+    size: 41163
+    checksum: sha256:68f122113847f244a3fb8f65c25fcc1cd76ac13f79e35e313c4f46a8f1efd2f0
+    name: protobuf-c
+    evr: 1.3.3-13.el9
+    sourcerpm: protobuf-c-1.3.3-13.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/u/unbound-libs-1.26.3-1.el9_9.ppc64le.rpm
+    repoid: rhel-9-for-ppc64le-baseos-rpms
+    size: 662812
+    checksum: sha256:fe1b8b3a49950b5155dfcdb1a8d4c68633bdc690620606433671a25f2a85be89
+    name: unbound-libs
+    evr: 1.26.3-1.el9_9
+    sourcerpm: unbound-1.26.3-1.el9_9.src.rpm
+  source: []
+  module_metadata: []
+- arch: s390x
+  packages:
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/fast-datapath/os/Packages/l/libreswan-5.3.3-4.el9fdp.s390x.rpm
+    repoid: fast-datapath-for-rhel-9-s390x-rpms
+    size: 1677705
+    checksum: sha256:7f0ae3176fb51561f3939916b51d3fee1de43d18167a5b0915fc8989e5ccf987
+    name: libreswan
+    evr: 5.3.3-4.el9fdp
+    sourcerpm: libreswan-5.3.3-4.el9fdp.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/l/ldns-1.7.1-12.el9_8.1.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 165239
+    checksum: sha256:b08a4695ae1da0a3c9538d5396a87fbbaf42bea789a4af620b992153a9ddb28e
+    name: ldns
+    evr: 1.7.1-12.el9_8.1
+    sourcerpm: ldns-1.7.1-12.el9_8.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nspr-4.39.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 142071
+    checksum: sha256:cc8af96f1d9d3d3860db89c184747993463befadb92020c66bdecff67b25a61a
+    name: nspr
+    evr: 4.39.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nss-3.124.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 707884
+    checksum: sha256:4606901a79be97c67eb354230b40d216cd19facdce0772088b84d24d9a904666
+    name: nss
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nss-softokn-3.124.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 409231
+    checksum: sha256:3903e98e8bbfed0b39249a43bd2614e32ce313f12b6f4a26f022043ae2215eb8
+    name: nss-softokn
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nss-softokn-freebl-3.124.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 399574
+    checksum: sha256:e9ddba427b61ec9ffa1f41dbc51ae4d7b79de596c3c51245ff95baae7bf66751
+    name: nss-softokn-freebl
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nss-sysinit-3.124.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 24320
+    checksum: sha256:a6037a679c7790036b8be45912e68311622376ea9773198276a44adffd689840
+    name: nss-sysinit
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nss-tools-3.124.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 455075
+    checksum: sha256:465474c7965a42ceabd7b0ac056eb1740badbb9fab33b65ab95f1773d46ace28
+    name: nss-tools
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/n/nss-util-3.124.0-7.el9_8.s390x.rpm
+    repoid: rhel-9-for-s390x-appstream-rpms
+    size: 97129
+    checksum: sha256:69fa239cdbbf4b5673dd50e08ad85a61d1b160e88d3514c4d1bdb6e7b529c50c
+    name: nss-util
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/k/kmod-28-11.el9.s390x.rpm
+    repoid: rhel-9-for-s390x-baseos-rpms
+    size: 126577
+    checksum: sha256:61ec655be0f69f6e52ed6f2d3913b33bdf966f95cbb3c6c752acd9bb40e805d5
+    name: kmod
+    evr: 28-11.el9
+    sourcerpm: kmod-28-11.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/l/logrotate-3.18.0-12.el9.s390x.rpm
+    repoid: rhel-9-for-s390x-baseos-rpms
+    size: 74466
+    checksum: sha256:c3477c9810504e5e223835c65e7e905817a48a678020e7071d289213d17dfe12
+    name: logrotate
+    evr: 3.18.0-12.el9
+    sourcerpm: logrotate-3.18.0-12.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/p/procps-ng-3.3.17-15.el9.s390x.rpm
+    repoid: rhel-9-for-s390x-baseos-rpms
+    size: 352573
+    checksum: sha256:07e0244e5e486f82de585b8dcb171b4619cdf56562bc114edf9fbc0a26fe57f2
+    name: procps-ng
+    evr: 3.3.17-15.el9
+    sourcerpm: procps-ng-3.3.17-15.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/p/protobuf-c-1.3.3-13.el9.s390x.rpm
+    repoid: rhel-9-for-s390x-baseos-rpms
+    size: 38450
+    checksum: sha256:0ba1d0bcbc80c2dc53fdac3eecf2606aab133ca22ba7cf857d720c78cb120782
+    name: protobuf-c
+    evr: 1.3.3-13.el9
+    sourcerpm: protobuf-c-1.3.3-13.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/u/unbound-libs-1.26.3-1.el9_9.s390x.rpm
+    repoid: rhel-9-for-s390x-baseos-rpms
+    size: 588240
+    checksum: sha256:3048fb30b249b2880256474bac5f3719c5570545048ac73cb849aee4fe104128
+    name: unbound-libs
+    evr: 1.26.3-1.el9_9
+    sourcerpm: unbound-1.26.3-1.el9_9.src.rpm
+  source: []
+  module_metadata: []
+- arch: x86_64
+  packages:
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/fast-datapath/os/Packages/l/libreswan-5.3.3-4.el9fdp.x86_64.rpm
+    repoid: fast-datapath-for-rhel-9-x86_64-rpms
+    size: 1743696
+    checksum: sha256:38ae7694747a1d5d7c6d5b803955ef65113104508697f492fa42da61747b9667
+    name: libreswan
+    evr: 5.3.3-4.el9fdp
+    sourcerpm: libreswan-5.3.3-4.el9fdp.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/l/ldns-1.7.1-12.el9_8.1.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 171124
+    checksum: sha256:319e0a9943370c2570e2ad85c493d9fa0779e7cd6385ad635fd3c4e0cd49e194
+    name: ldns
+    evr: 1.7.1-12.el9_8.1
+    sourcerpm: ldns-1.7.1-12.el9_8.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nspr-4.39.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 143175
+    checksum: sha256:d387bfb018987dd2334b9f845d41711e65436b6d1c78602a0617bdc3174fc8b8
+    name: nspr
+    evr: 4.39.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nss-3.124.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 751808
+    checksum: sha256:da58e2f5f4cdb035877fcd4fb32b6518c624b611a5b41087ee54848eee1bbb30
+    name: nss
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nss-softokn-3.124.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 432402
+    checksum: sha256:273b81f9eb462536ff59cb231fc4cc2016abf7bf766c871d94290bfde51967dd
+    name: nss-softokn
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nss-softokn-freebl-3.124.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 404977
+    checksum: sha256:fc017ce1a05b3b550d38e332ba94fab2cee38ee6a4dd231a6fa5da4d60c34d79
+    name: nss-softokn-freebl
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nss-sysinit-3.124.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 24487
+    checksum: sha256:89912f23de98a4d7f5c1a17c34db92b48c95eee3b54739380e8572219692cf96
+    name: nss-sysinit
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nss-tools-3.124.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 465346
+    checksum: sha256:7a6c048f04c0e24de30ad5bc525f0478af876e2f4648482797396576d878a1be
+    name: nss-tools
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/n/nss-util-3.124.0-7.el9_8.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-rpms
+    size: 98268
+    checksum: sha256:8eaf0f65b1c828dad20abf26381b10b9b5f0d29d8b5b5f0591519f56ea9874f8
+    name: nss-util
+    evr: 3.124.0-7.el9_8
+    sourcerpm: nss-3.124.0-7.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/k/kmod-28-11.el9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-baseos-rpms
+    size: 127775
+    checksum: sha256:f85ac587f3c6abab55c30986b5f4af790c3fa2f2a413057db8e9250c79825b5d
+    name: kmod
+    evr: 28-11.el9
+    sourcerpm: kmod-28-11.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/l/logrotate-3.18.0-12.el9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-baseos-rpms
+    size: 76162
+    checksum: sha256:ffa6b348d400fd25151f9a8042ed33cbf9b0dd305ee532e80c5f342e30e6fdf6
+    name: logrotate
+    evr: 3.18.0-12.el9
+    sourcerpm: logrotate-3.18.0-12.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/p/procps-ng-3.3.17-15.el9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-baseos-rpms
+    size: 360004
+    checksum: sha256:37909df8f645eb2df481b7b5d7fee63617917a70811780a298746a4b681c87f9
+    name: procps-ng
+    evr: 3.3.17-15.el9
+    sourcerpm: procps-ng-3.3.17-15.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/p/protobuf-c-1.3.3-13.el9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-baseos-rpms
+    size: 38224
+    checksum: sha256:9669f5bed1c9532ede399cd1ea6f8937ae7d18cfb56d59f2939a4b456390035f
+    name: protobuf-c
+    evr: 1.3.3-13.el9
+    sourcerpm: protobuf-c-1.3.3-13.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/u/unbound-libs-1.26.3-1.el9_9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-baseos-rpms
+    size: 619930
+    checksum: sha256:3c2b818b60b242aa55eb7d81c741a1d609983173384534b8b7247abdf5acaf41
+    name: unbound-libs
+    evr: 1.26.3-1.el9_9
+    sourcerpm: unbound-1.26.3-1.el9_9.src.rpm
+  source: []
+  module_metadata: []
