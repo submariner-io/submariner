@@ -255,10 +255,6 @@ func (w *wireguard) ConnectToEndpoint(endpointInfo *natdiscovery.NATEndpointInfo
 	// create connection, overwrite existing connection
 	connection := v1.NewConnection(&remoteEndpoint.Spec, ip, endpointInfo.UseNAT)
 	connection.SetStatus(v1.Connecting, "Connection has been created but not yet started")
-	w.connections[remoteEndpoint.Spec.ClusterID] = connection
-
-	logger.V(log.DEBUG).Infof("Added connection for cluster %q: %s", remoteEndpoint.Spec.ClusterID,
-		resource.ToJSON(connection))
 
 	port, err := remoteEndpoint.Spec.GetBackendPort(v1.UDPPortConfig, w.spec.NATTPort)
 	if err != nil {
@@ -290,6 +286,13 @@ func (w *wireguard) ConnectToEndpoint(endpointInfo *natdiscovery.NATEndpointInfo
 	if err != nil {
 		return "", errors.Wrap(err, "failed to configure peer")
 	}
+
+	// Insert only after ConfigureDevice succeeds so a failed attempt leaves no stale map entry that
+	// would cause a subsequent retry for the same endpoint to be skipped before the peer is programmed.
+	w.connections[remoteEndpoint.Spec.ClusterID] = connection
+
+	logger.V(log.DEBUG).Infof("Added connection for cluster %q: %s", remoteEndpoint.Spec.ClusterID,
+		resource.ToJSON(connection))
 
 	err = w.verifyNewPeer(&peerCfg[0])
 	if err != nil {
