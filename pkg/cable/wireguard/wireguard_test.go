@@ -214,6 +214,28 @@ func testConnectToEndpoint() {
 			Expect(err).To(HaveOccurred())
 		})
 	})
+
+	When("configuring the wireguard device initially fails and the endpoint is then retried", func() {
+		It("should configure the peer on retry", func() {
+			natInfo := newNATInfo("east", "20.0.0.0/16")
+
+			t.client.configureDeviceErr = errors.New("mock error")
+
+			_, err := t.driver.ConnectToEndpoint(natInfo)
+			Expect(err).To(HaveOccurred())
+
+			// The device configuration failure was transient. On the next reconcile for the
+			// same endpoint the peer must actually be programmed on the device.
+			t.client.configureDeviceErr = nil
+
+			ip, err := t.driver.ConnectToEndpoint(natInfo)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(ip).To(Equal(natInfo.UseIP))
+
+			t.client.assertDevicePeers(natInfo)
+			t.assertConnections(natInfo)
+		})
+	})
 }
 
 func testDisconnectFromEndpoint() {
